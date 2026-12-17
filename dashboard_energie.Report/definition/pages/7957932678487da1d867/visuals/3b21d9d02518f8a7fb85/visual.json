@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3b21d9d02518f8a7fb85",
+  "position": {
+    "x": 16,
+    "y": 56,
+    "z": 2000,
+    "width": 520,
+    "height": 200,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entreprise"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dim_entreprise.nom",
+              "nativeQueryRef": "nom"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entreprise"
+                    }
+                  },
+                  "Property": "pays"
+                }
+              },
+              "queryRef": "dim_entreprise.pays",
+              "nativeQueryRef": "pays"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entreprise"
+                    }
+                  },
+                  "Property": "bourse"
+                }
+              },
+              "queryRef": "dim_entreprise.bourse",
+              "nativeQueryRef": "bourse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entreprise"
+                    }
+                  },
+                  "Property": "activite_principale"
+                }
+              },
+              "queryRef": "dim_entreprise.activite_principale",
+              "nativeQueryRef": "activite_principale"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Identité'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

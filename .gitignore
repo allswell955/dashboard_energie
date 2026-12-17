@@ -1,0 +1,14 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Power BI : cache de données et réglages locaux (régénérés à l'ouverture)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix.bak
+
+# Fichiers temporaires Office / système
+~$*
+Thumbs.db
+desktop.ini

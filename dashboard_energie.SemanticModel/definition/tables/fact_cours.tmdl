@@ -1,0 +1,78 @@
+table fact_cours
+	lineageTag: 2a31ef8c-988a-5712-8122-826eaf15918c
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		lineageTag: c92a9725-5fb1-54e6-a32a-50bde4df323c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 432a7951-0bda-581d-a8bb-a8210c87f87d
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = User
+
+	column cloture_ajustee
+		dataType: double
+		lineageTag: 98658b3c-e5f7-5f1d-a73c-c5bc45a792aa
+		summarizeBy: none
+		sourceColumn: cloture_ajustee
+
+		annotation SummarizationSetBy = User
+
+	column cloture
+		dataType: double
+		lineageTag: 5ee82025-675f-5449-92b2-06109f97c731
+		summarizeBy: none
+		sourceColumn: cloture
+
+		annotation SummarizationSetBy = User
+
+	column volume
+		dataType: int64
+		lineageTag: b67ccf2a-6bab-5379-bbdf-10ede5cde519
+		summarizeBy: none
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = User
+
+	column rendement_jour
+		dataType: double
+		lineageTag: 4e2fb56a-4321-57ec-bc1e-d76c573ab30d
+		summarizeBy: none
+		sourceColumn: rendement_jour
+
+		annotation SummarizationSetBy = User
+
+	column valeur_reportee
+		dataType: int64
+		lineageTag: f72ca7aa-a50b-58c6-9bac-7e60a43dbcff
+		summarizeBy: none
+		sourceColumn: valeur_reportee
+
+		annotation SummarizationSetBy = User
+
+	partition fact_cours = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_cours.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // cellule vide du CSV = valeur manquante (null), jamais 0
+				    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),
+				    // "en-US" : le point est le séparateur décimal des CSV, quel que soit le poste
+				    Types = Table.TransformColumnTypes(Vides, {{"date", type date}, {"ticker", type text}, {"cloture_ajustee", type number}, {"cloture", type number}, {"volume", Int64.Type}, {"rendement_jour", type number}, {"valeur_reportee", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

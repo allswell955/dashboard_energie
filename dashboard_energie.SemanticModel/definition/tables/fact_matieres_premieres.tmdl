@@ -1,0 +1,101 @@
+table fact_matieres_premieres
+	lineageTag: adb34657-6e57-59c2-8442-1eb9738abe7c
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		lineageTag: 0f31800b-d99e-561b-be94-964a7fe2369d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column brent_usd
+		dataType: double
+		lineageTag: 4bf9051c-d608-5177-9d5d-72fa7b395d9e
+		summarizeBy: none
+		sourceColumn: brent_usd
+
+		annotation SummarizationSetBy = User
+
+	column brent_eur
+		dataType: double
+		lineageTag: b8c47ee4-9b9f-5938-a5e3-a491f5ac3023
+		summarizeBy: none
+		sourceColumn: brent_eur
+
+		annotation SummarizationSetBy = User
+
+	column usd_par_eur
+		dataType: double
+		lineageTag: ab4b2f5b-f1b9-5cf0-be9b-c62ff911722e
+		summarizeBy: none
+		sourceColumn: usd_par_eur
+
+		annotation SummarizationSetBy = User
+
+	column gaz_usd_mmbtu
+		dataType: double
+		lineageTag: dcadbe5a-62fa-5e22-9959-9731cf2d96bc
+		summarizeBy: none
+		sourceColumn: gaz_usd_mmbtu
+
+		annotation SummarizationSetBy = User
+
+	column gaz_eur_mmbtu
+		dataType: double
+		lineageTag: 18ceffe4-bf49-5bb8-a440-da95856c6957
+		summarizeBy: none
+		sourceColumn: gaz_eur_mmbtu
+
+		annotation SummarizationSetBy = User
+
+	column rendement_brent_usd
+		dataType: double
+		lineageTag: 10b2cdee-14ea-5111-9638-2e02dfb87d10
+		summarizeBy: none
+		sourceColumn: rendement_brent_usd
+
+		annotation SummarizationSetBy = User
+
+	column rendement_brent_eur
+		dataType: double
+		lineageTag: 160e4546-7723-5513-bb9c-74f6742da2ff
+		summarizeBy: none
+		sourceColumn: rendement_brent_eur
+
+		annotation SummarizationSetBy = User
+
+	column brent_reporte
+		dataType: int64
+		lineageTag: 20504c83-ea8b-5cbb-a6c7-2ab46f5e6316
+		summarizeBy: none
+		sourceColumn: brent_reporte
+
+		annotation SummarizationSetBy = User
+
+	column change_reporte
+		dataType: int64
+		lineageTag: f0cdebb1-29a6-5176-8a13-e0bf1933c328
+		summarizeBy: none
+		sourceColumn: change_reporte
+
+		annotation SummarizationSetBy = User
+
+	partition fact_matieres_premieres = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_matieres_premieres.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // cellule vide du CSV = valeur manquante (null), jamais 0
+				    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),
+				    // "en-US" : le point est le séparateur décimal des CSV, quel que soit le poste
+				    Types = Table.TransformColumnTypes(Vides, {{"date", type date}, {"brent_usd", type number}, {"brent_eur", type number}, {"usd_par_eur", type number}, {"gaz_usd_mmbtu", type number}, {"gaz_eur_mmbtu", type number}, {"rendement_brent_usd", type number}, {"rendement_brent_eur", type number}, {"brent_reporte", Int64.Type}, {"change_reporte", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

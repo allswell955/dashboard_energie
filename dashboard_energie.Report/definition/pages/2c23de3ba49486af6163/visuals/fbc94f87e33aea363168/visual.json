@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "fbc94f87e33aea363168",
+  "position": {
+    "x": 848,
+    "y": 576,
+    "z": 10000,
+    "width": 204,
+    "height": 102,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Meilleur ratio (entreprise)"
+                }
+              },
+              "queryRef": "Mesures.Meilleur ratio (entreprise)",
+              "nativeQueryRef": "Meilleur ratio (entreprise)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Meilleur ratio rendement/risque'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

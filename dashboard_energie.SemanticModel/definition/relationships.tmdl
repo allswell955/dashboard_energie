@@ -1,0 +1,11 @@
+relationship bfeb96c8-1397-51ff-b81a-c68fe09d6d28
+	fromColumn: fact_cours.date
+	toColumn: dim_date.date
+
+relationship 6defa248-2ef3-5907-9994-0ee003a3d7fc
+	fromColumn: fact_matieres_premieres.date
+	toColumn: dim_date.date
+
+relationship a2d85dfe-1f28-532b-b639-d554ef098206
+	fromColumn: fact_cours.ticker
+	toColumn: dim_entreprise.ticker

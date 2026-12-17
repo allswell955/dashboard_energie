@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "8b6f6ee66c748955cf7b",
+  "position": {
+    "x": 548,
+    "y": 56,
+    "z": 3000,
+    "width": 716,
+    "height": 200,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entreprise"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dim_entreprise.nom",
+              "nativeQueryRef": "nom"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Rendement période"
+                }
+              },
+              "queryRef": "Mesures.Rendement période",
+              "nativeQueryRef": "Rendement période"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Volatilité annualisée"
+                }
+              },
+              "queryRef": "Mesures.Volatilité annualisée",
+              "nativeQueryRef": "Volatilité annualisée"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Drawdown max"
+                }
+              },
+              "queryRef": "Mesures.Drawdown max",
+              "nativeQueryRef": "Drawdown max"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Ratio rendement/volatilité"
+                }
+              },
+              "queryRef": "Mesures.Ratio rendement/volatilité",
+              "nativeQueryRef": "Ratio rendement/volatilité"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Bêta STOXX 50"
+                }
+              },
+              "queryRef": "Mesures.Bêta STOXX 50",
+              "nativeQueryRef": "Bêta STOXX 50"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Bêta Brent"
+                }
+              },
+              "queryRef": "Mesures.Bêta Brent",
+              "nativeQueryRef": "Bêta Brent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Corrélation Brent (période)"
+                }
+              },
+              "queryRef": "Mesures.Corrélation Brent (période)",
+              "nativeQueryRef": "Corrélation Brent (période)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicateurs sur la période sélectionnée'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

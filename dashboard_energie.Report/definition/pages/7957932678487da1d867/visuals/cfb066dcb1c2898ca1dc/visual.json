@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cfb066dcb1c2898ca1dc",
+  "position": {
+    "x": 16,
+    "y": 690,
+    "z": 1000,
+    "width": 1248,
+    "height": 26,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources : Yahoo Finance (cours ajustés des dividendes), FRED (Brent : EIA ; change : Fed ; gaz : FMI). Données au 26/10/2026. Brent et gaz convertis en euros.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

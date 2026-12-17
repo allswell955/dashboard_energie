@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "7957932678487da1d867",
+  "displayName": "4. Fiche entreprise",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "0d1e0188cfbb1e4a62b1",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "aa3578b74947c6cf650a",
+        "boundFilter": "c0fa7c37b8a66efb4c5c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_entreprise"
+              }
+            },
+            "Property": "nom"
+          }
+        }
+      }
+    ]
+  },
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c0fa7c37b8a66efb4c5c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_entreprise"
+              }
+            },
+            "Property": "nom"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

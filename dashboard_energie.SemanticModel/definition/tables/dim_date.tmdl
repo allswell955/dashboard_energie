@@ -1,0 +1,131 @@
+table dim_date
+	lineageTag: d258c5f2-f438-586d-86bf-e67ee1071f3c
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 5026e9ac-e0cf-54f2-81f2-815e6822db7a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		lineageTag: e092b5c9-c2df-5b98-8fbf-e1729d573141
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: string
+		lineageTag: 67c25a1e-5178-5f0c-95dd-a3d46bc6d9d8
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	column annee_trimestre
+		dataType: string
+		lineageTag: a63cd2b9-27c6-5382-824e-1e1436ed745d
+		summarizeBy: none
+		sourceColumn: annee_trimestre
+
+		annotation SummarizationSetBy = User
+
+	column mois_num
+		dataType: int64
+		lineageTag: 2ba899af-f824-5644-b626-4a8ac4f446a5
+		summarizeBy: none
+		sourceColumn: mois_num
+
+		annotation SummarizationSetBy = User
+
+	column mois_nom
+		dataType: string
+		sortByColumn: mois_num
+		lineageTag: 7d0f0791-9ed5-53e3-846f-16b718906a04
+		summarizeBy: none
+		sourceColumn: mois_nom
+
+		annotation SummarizationSetBy = User
+
+	column annee_mois
+		dataType: string
+		lineageTag: 152a95c8-5b96-514c-bef8-fb18310edec5
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+		annotation SummarizationSetBy = User
+
+	column mois_index
+		dataType: int64
+		isHidden
+		lineageTag: 931be311-db58-57f3-a4bf-5d774a034246
+		summarizeBy: none
+		sourceColumn: mois_index
+
+		annotation SummarizationSetBy = User
+
+	column jour_semaine
+		dataType: string
+		sortByColumn: jour_semaine_num
+		lineageTag: d23883c8-3cac-5230-adab-6e347928ab4a
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = User
+
+	column jour_semaine_num
+		dataType: int64
+		lineageTag: 66919326-8867-55cb-87f2-5945a58f551f
+		summarizeBy: none
+		sourceColumn: jour_semaine_num
+
+		annotation SummarizationSetBy = User
+
+	column est_jour_cotation
+		dataType: int64
+		lineageTag: 69f76e32-cfaf-54c1-a714-2e3a85fcf36d
+		summarizeBy: none
+		sourceColumn: est_jour_cotation
+
+		annotation SummarizationSetBy = User
+
+	column periode
+		dataType: string
+		sortByColumn: periode_ordre
+		lineageTag: d87de8aa-a83b-58ac-b457-10b92bee705a
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = User
+
+	column periode_ordre
+		dataType: int64
+		isHidden
+		lineageTag: 7951f493-53ef-5054-8a10-fe72e60785b8
+		summarizeBy: none
+		sourceColumn: periode_ordre
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // cellule vide du CSV = valeur manquante (null), jamais 0
+				    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),
+				    // "en-US" : le point est le séparateur décimal des CSV, quel que soit le poste
+				    Types = Table.TransformColumnTypes(Vides, {{"date", type date}, {"annee", Int64.Type}, {"trimestre", type text}, {"annee_trimestre", type text}, {"mois_num", Int64.Type}, {"mois_nom", type text}, {"annee_mois", type text}, {"mois_index", Int64.Type}, {"jour_semaine", type text}, {"jour_semaine_num", Int64.Type}, {"est_jour_cotation", Int64.Type}, {"periode", type text}, {"periode_ordre", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

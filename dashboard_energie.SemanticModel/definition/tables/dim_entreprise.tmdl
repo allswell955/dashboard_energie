@@ -1,0 +1,73 @@
+table dim_entreprise
+	lineageTag: 9214ee09-b2c3-5010-802f-c37b1d8c9942
+
+	column ticker
+		dataType: string
+		lineageTag: d1a0890b-a8bc-58ff-ac96-0338e0bbf603
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = User
+
+	column nom
+		dataType: string
+		lineageTag: 673c5b26-e410-56b6-912d-536e1b2c56b2
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = User
+
+	column pays
+		dataType: string
+		lineageTag: d89cf541-849f-5806-b219-3a7614fdc6f6
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = User
+
+	column bourse
+		dataType: string
+		lineageTag: 8da2ae04-6983-5f0d-9768-cb590257d3fa
+		summarizeBy: none
+		sourceColumn: bourse
+
+		annotation SummarizationSetBy = User
+
+	column type
+		dataType: string
+		lineageTag: 14ef86ca-735f-5499-809c-6608fdeef244
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = User
+
+	column activite_principale
+		dataType: string
+		lineageTag: 1ba4a62d-9692-5921-a47a-2c9840b7e0ba
+		summarizeBy: none
+		sourceColumn: activite_principale
+
+		annotation SummarizationSetBy = User
+
+	column devise
+		dataType: string
+		lineageTag: 25956358-337d-5f8e-99d7-4830ba3d2e06
+		summarizeBy: none
+		sourceColumn: devise
+
+		annotation SummarizationSetBy = User
+
+	partition dim_entreprise = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_entreprise.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // cellule vide du CSV = valeur manquante (null), jamais 0
+				    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),
+				    // "en-US" : le point est le séparateur décimal des CSV, quel que soit le poste
+				    Types = Table.TransformColumnTypes(Vides, {{"ticker", type text}, {"nom", type text}, {"pays", type text}, {"bourse", type text}, {"type", type text}, {"activite_principale", type text}, {"devise", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,7 @@
+ticker,nom,pays,bourse,type,activite_principale,devise
+TTE.PA,TotalEnergies,France,Euronext Paris,Action,"Major intégrée pétrole et gaz (exploration-production, raffinage, GNL, électricité)",EUR
+ENGI.PA,Engie,France,Euronext Paris,Action,"Énergéticien : production d'électricité, réseaux et commercialisation de gaz",EUR
+ENI.MI,Eni,Italie,Borsa Italiana (Milan),Action,"Major intégrée pétrole et gaz (exploration-production, raffinage, chimie)",EUR
+REP.MC,Repsol,Espagne,BME (Madrid),Action,"Pétrolier intégré (exploration-production, raffinage, distribution)",EUR
+GALP.LS,Galp Energia,Portugal,Euronext Lisbonne,Action,"Pétrolier intégré (production au Brésil, raffinage, distribution)",EUR
+^STOXX50E,EURO STOXX 50,Zone euro,STOXX,Indice,Indice de référence : 50 grandes capitalisations de la zone euro (indice de prix),EUR

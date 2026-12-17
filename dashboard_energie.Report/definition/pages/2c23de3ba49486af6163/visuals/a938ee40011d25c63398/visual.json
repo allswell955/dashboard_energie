@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "a938ee40011d25c63398",
+  "position": {
+    "x": 1060,
+    "y": 576,
+    "z": 11000,
+    "width": 204,
+    "height": 102,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Brent € (moyenne)"
+                }
+              },
+              "queryRef": "Mesures.Brent € (moyenne)",
+              "nativeQueryRef": "Brent € (moyenne)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Brent moyen (€/baril)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

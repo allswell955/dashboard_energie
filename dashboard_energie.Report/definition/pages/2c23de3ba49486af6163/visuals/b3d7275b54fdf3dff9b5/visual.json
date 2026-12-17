@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "b3d7275b54fdf3dff9b5",
+  "position": {
+    "x": 1060,
+    "y": 466,
+    "z": 9000,
+    "width": 204,
+    "height": 102,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Volatilité Brent € annualisée"
+                }
+              },
+              "queryRef": "Mesures.Volatilité Brent € annualisée",
+              "nativeQueryRef": "Volatilité Brent € annualisée"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volatilité du Brent €'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "date_telechargement": "2026-10-27T09:59:47",
+  "date_debut_demandee": "2015-01-01",
+  "fichiers": {
+    "TTE.PA": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "TotalEnergies",
+      "fichier": "yahoo_TTE_PA_20261027.csv",
+      "devise": "EUR",
+      "lignes": 3026,
+      "date_min": "2015-01-02",
+      "date_max": "2026-10-27"
+    },
+    "ENGI.PA": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "Engie",
+      "fichier": "yahoo_ENGI_PA_20261027.csv",
+      "devise": "EUR",
+      "lignes": 3026,
+      "date_min": "2015-01-02",
+      "date_max": "2026-10-27"
+    },
+    "ENI.MI": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "Eni",
+      "fichier": "yahoo_ENI_MI_20261027.csv",
+      "devise": "EUR",
+      "lignes": 3005,
+      "date_min": "2015-01-02",
+      "date_max": "2026-10-27"
+    },
+    "REP.MC": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "Repsol",
+      "fichier": "yahoo_REP_MC_20261027.csv",
+      "devise": "EUR",
+      "lignes": 3024,
+      "date_min": "2015-01-02",
+      "date_max": "2026-10-27"
+    },
+    "GALP.LS": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "Galp Energia",
+      "fichier": "yahoo_GALP_LS_20261027.csv",
+      "devise": "EUR",
+      "lignes": 3025,
+      "date_min": "2015-01-02",
+      "date_max": "2026-10-26"
+    },
+    "^STOXX50E": {
+      "source": "Yahoo Finance (yfinance)",
+      "nom": "EURO STOXX 50",
+      "fichier": "yahoo_STOXX50E_20261027.csv",
+      "devise": "EUR",
+      "lignes": 2970,
+      "date_min": "2015-01-05",
+      "date_max": "2026-10-27"
+    },
+    "DCOILBRENTEU": {
+      "source": "FRED",
+      "description": "Brent Europe, spot FOB, USD/baril, quotidien",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+      "fichier": "fred_DCOILBRENTEU_20261027.csv",
+      "lignes": 10285,
+      "date_min": "1987-05-20",
+      "date_max": "2026-10-20"
+    },
+    "DEXUSEU": {
+      "source": "FRED",
+      "description": "Taux de change USD pour 1 EUR, quotidien",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+      "fichier": "fred_DEXUSEU_20261027.csv",
+      "lignes": 7255,
+      "date_min": "1999-01-04",
+      "date_max": "2026-10-23"
+    },
+    "PNGASEUUSDM": {
+      "source": "FRED",
+      "description": "Gaz naturel UE (FMI), USD/MMBtu, mensuel",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PNGASEUUSDM",
+      "fichier": "fred_PNGASEUUSDM_20261027.csv",
+      "lignes": 417,
+      "date_min": "1992-01-01",
+      "date_max": "2026-09-01"
+    }
+  },
+  "problemes": []
+}

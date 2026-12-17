@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "df88c96974a6574fa207",
+  "position": {
+    "x": 848,
+    "y": 466,
+    "z": 8000,
+    "width": 204,
+    "height": 102,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Rendement Brent € période"
+                }
+              },
+              "queryRef": "Mesures.Rendement Brent € période",
+              "nativeQueryRef": "Rendement Brent € période"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Brent € sur la période'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

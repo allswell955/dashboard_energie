@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "dbbb859512cf6514cd2f",
+  "displayName": "2. Pétrole et gaz",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "5f6c8267be6adb68229d",
+      "target": "4be6f282c5b2c54f87b1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f6c8267be6adb68229d",
+      "target": "238e04188ca2f779e4e9",
+      "type": "NoFilter"
+    }
+  ]
+}
