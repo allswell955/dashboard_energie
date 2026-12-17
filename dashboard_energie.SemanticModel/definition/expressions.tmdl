@@ -1,4 +1,4 @@
-expression DossierDonnees = "C:\Users\Lenovo\Downloads\Projet Power BI\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DossierDonnees = "https://raw.githubusercontent.com/allswell955/dashboard_energie/main/data/clean/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 0989c3a3-ea92-5de3-b7d2-ef2ace355ab8
 
 	annotation PBI_ResultType = Text

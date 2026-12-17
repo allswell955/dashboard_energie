@@ -35,9 +35,15 @@ Prérequis : Power BI Desktop récent (janvier 2026 ou plus récent).
 
 1. Double-cliquer sur dashboard_energie.pbip (ou Fichier > Ouvrir dans Power BI Desktop).
 2. Le modèle s'ouvre sans données. Cliquer sur Accueil > Actualiser.
-   Si le dossier du projet a été déplacé ou si vous êtes sur un autre PC :
+   Les CSV sont téléchargés depuis le dépôt GitHub public (paramètre DossierDonnees =
+   https://raw.githubusercontent.com/allswell955/dashboard_energie/main/data/clean/).
+   La première fois, Power BI demande comment se connecter : choisir "Anonyme",
+   puis "Se connecter". Fonctionne sur n'importe quel PC connecté à Internet.
+   Pour lire plutôt les CSV locaux (hors ligne, ou après avoir modifié les données) :
    Accueil > Transformer les données > Modifier les paramètres > DossierDonnees
    = chemin complet du dossier data\clean\ (terminé par \), puis Actualiser.
+   Attention : après un "git push" de nouveaux CSV, GitHub peut mettre quelques
+   minutes à servir la nouvelle version.
 3. Vérifier quelques valeurs avec valeurs_reference.md.
    La page "4. Fiche entreprise" est une page d'extraction : on y arrive par
    clic droit sur une entreprise > Extraire. Elle est masquée en mode lecture

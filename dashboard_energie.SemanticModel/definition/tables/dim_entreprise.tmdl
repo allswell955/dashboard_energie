@@ -61,7 +61,11 @@ table dim_entreprise
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_entreprise.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    // DossierDonnees = adresse web (dépôt GitHub public) ou dossier local
+				    Fichier = if Text.StartsWith(DossierDonnees, "http")
+				        then Web.Contents(DossierDonnees, [RelativePath = "dim_entreprise.csv"])
+				        else File.Contents(DossierDonnees & "dim_entreprise.csv"),
+				    Source = Csv.Document(Fichier, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    // cellule vide du CSV = valeur manquante (null), jamais 0
 				    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),

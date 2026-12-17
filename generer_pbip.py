@@ -26,6 +26,10 @@ DOSSIER_MODELE = RACINE / f"{NOM}.SemanticModel"
 DOSSIER_RAPPORT = RACINE / f"{NOM}.Report"
 THEME_BASE = RACINE / "ressources" / "CY25SU12.json"
 
+# Adresse des CSV sur GitHub (dépôt public) : Power BI les télécharge à chaque actualisation,
+# sans cloner le dépôt. Laisser vide ("") pour lire le dossier local data/clean/.
+URL_DONNEES_GITHUB = "https://raw.githubusercontent.com/allswell955/dashboard_energie/main/data/clean/"
+
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
 V_VISUEL, V_PAGE, V_RAPPORT = "2.5.0", "2.0.0", "3.1.0"
 
@@ -175,8 +179,11 @@ def tmdl_table(table, colonnes):
     types = ", ".join(f'{{"{c}", {TYPES_M[t]}}}' for c, t, _ in colonnes)
     m = [
         "let",
-        f'    Source = Csv.Document(File.Contents(DossierDonnees & "{table}.csv"), '
-        '[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
+        "    // DossierDonnees = adresse web (dépôt GitHub public) ou dossier local",
+        '    Fichier = if Text.StartsWith(DossierDonnees, "http")',
+        f'        then Web.Contents(DossierDonnees, [RelativePath = "{table}.csv"])',
+        f'        else File.Contents(DossierDonnees & "{table}.csv"),',
+        '    Source = Csv.Document(Fichier, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
         "    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
         "    // cellule vide du CSV = valeur manquante (null), jamais 0",
         '    Vides = Table.ReplaceValue(EnTetes, "", null, Replacer.ReplaceValue, Table.ColumnNames(EnTetes)),',
@@ -232,7 +239,7 @@ def tmdl_mesures(mesures):
 
 def generer_modele(mesures):
     d = DOSSIER_MODELE
-    dossier_donnees = str((RACINE / "data" / "clean").resolve()) + "\\"
+    dossier_donnees = URL_DONNEES_GITHUB or str((RACINE / "data" / "clean").resolve()) + "\\"
     ecrire(d / ".platform", {
         "$schema": f"{SCHEMA}/gitIntegration/platformProperties/2.0.0/schema.json",
         "metadata": {"type": "SemanticModel", "displayName": NOM},
