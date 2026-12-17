@@ -3,8 +3,8 @@
 __pycache__/
 *.pyc
 
-# Power BI : cache de données et réglages locaux (régénérés à l'ouverture)
-**/.pbi/cache.abf
+# Power BI : réglages locaux propres à chaque poste
+# .pbi/cache.abf est versionné volontairement : le projet s'ouvre avec ses données, sans actualiser
 **/.pbi/localSettings.json
 *.pbix.bak
 

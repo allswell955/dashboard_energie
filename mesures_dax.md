@@ -445,6 +445,29 @@ AVERAGE ( fact_matieres_premieres[brent_eur] )
 
 ---
 
+## 9. État des données (contrôle d'affichage)
+
+```dax
+État des données =
+-- Affiché en haut de chaque page. Modèle vide (jamais actualisé, ou actualisation
+-- en échec) : message d'aide au lieu de visuels vides sans explication.
+-- ALL : ignore les segments, on décrit ce qui est chargé, pas la sélection.
+VAR NbLignes = COUNTROWS ( ALL ( fact_cours ) )
+RETURN
+    IF (
+        ISBLANK ( NbLignes ),
+        "⚠ Aucune donnée chargée : cliquez sur Accueil > Actualiser",
+        "Données chargées du "
+            & FORMAT ( CALCULATE ( MIN ( fact_cours[date] ), ALL ( fact_cours ) ), "dd/mm/yyyy" )
+            & " au "
+            & FORMAT ( CALCULATE ( MAX ( fact_cours[date] ), ALL ( fact_cours ) ), "dd/mm/yyyy" )
+    )
+```
+
+- **Pour qui / quand** : toute personne qui ouvre le projet sur un autre poste. Si l'actualisation n'a pas été faite ou a échoué, le message le dit au lieu de laisser des visuels vides.
+
+---
+
 ## Pièges connus et vérifications
 
 | Symptôme | Cause probable | Solution |

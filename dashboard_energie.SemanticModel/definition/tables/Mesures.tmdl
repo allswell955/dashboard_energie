@@ -384,6 +384,23 @@ table Mesures
 		displayFolder: 3. Pétrole et gaz
 		lineageTag: 7c53d03a-7ca9-547c-985f-6253af54c0e2
 
+	measure 'État des données' =
+			-- Affiché en haut de chaque page. Modèle vide (jamais actualisé, ou actualisation
+			-- en échec) : message d'aide au lieu de visuels vides sans explication.
+			-- ALL : ignore les segments, on décrit ce qui est chargé, pas la sélection.
+			VAR NbLignes = COUNTROWS ( ALL ( fact_cours ) )
+			RETURN
+			    IF (
+			        ISBLANK ( NbLignes ),
+			        "⚠ Aucune donnée chargée : cliquez sur Accueil > Actualiser",
+			        "Données chargées du "
+			            & FORMAT ( CALCULATE ( MIN ( fact_cours[date] ), ALL ( fact_cours ) ), "dd/mm/yyyy" )
+			            & " au "
+			            & FORMAT ( CALCULATE ( MAX ( fact_cours[date] ), ALL ( fact_cours ) ), "dd/mm/yyyy" )
+			    )
+		displayFolder: 0. Base
+		lineageTag: d8b737b0-d3a4-5ead-9ccd-af84061eec47
+
 	column Colonne
 		dataType: string
 		isHidden

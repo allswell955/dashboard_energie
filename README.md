@@ -6,13 +6,27 @@ Tableau de bord Power BI qui compare TotalEnergies, Engie, Eni, Repsol et Galp �
 
 Prérequis : Power BI Desktop (janvier 2026 ou plus récent) et une connexion Internet.
 
-1. Télécharger le dépôt : **Code > Download ZIP**, puis décompresser. On peut aussi faire `git clone`.
+1. Télécharger le dépôt : **Code > Download ZIP**, puis clic droit sur le ZIP > **Extraire tout** (ne pas ouvrir les fichiers depuis l'intérieur du ZIP). On peut aussi faire `git clone`.
 2. Ouvrir `dashboard_energie.pbip` dans Power BI Desktop.
 3. Cliquer sur **Accueil > Actualiser**. Les données sont lues directement dans ce dépôt (`data/clean/`).
    La première fois, choisir **Anonyme** puis **Se connecter**.
 4. Pour obtenir un fichier autonome avec les données : **Fichier > Enregistrer sous > Fichier Power BI (*.pbix)**.
 
 La page « 4. Fiche entreprise » s'ouvre par un clic droit sur une entreprise, puis **Extraire**.
+
+En haut à droite de chaque page, une carte indique l'état des données : la plage de dates chargée, ou « Aucune donnée chargée » s'il faut actualiser.
+
+## Dépannage : le tableau de bord est vide
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Erreur à l'ouverture, ou rapport introuvable | Le `.pbip` a été ouvert depuis l'intérieur du ZIP | Clic droit sur le ZIP > **Extraire tout**, puis ouvrir `dashboard_energie.pbip` dans le dossier extrait |
+| « Aucune donnée chargée » en haut à droite | Le modèle n'a pas été actualisé | **Accueil > Actualiser** |
+| Une fenêtre demande comment se connecter à `raw.githubusercontent.com` | Première connexion à GitHub | Choisir **Anonyme**, puis **Se connecter** (ne pas fermer la fenêtre) |
+| Erreur d'accès pendant l'actualisation | Réseau qui bloque GitHub (école, entreprise) | Tester [ce lien](https://raw.githubusercontent.com/allswell955/dashboard_energie/main/data/clean/dim_entreprise.csv) dans un navigateur. S'il ne s'ouvre pas, passer en mode local : **Transformer les données > Modifier les paramètres > DossierDonnees** = chemin du dossier `data\clean\` extrait (terminé par `\`), puis **Actualiser** |
+| Le fichier ne s'ouvre pas ou les pages restent blanches | Power BI Desktop trop ancien | Mettre à jour Power BI Desktop (version de janvier 2026 ou plus récente) depuis le Microsoft Store |
+
+Pour voir l'erreur exacte : **Accueil > Transformer les données**, puis cliquer sur la requête `fact_cours`.
 
 ## Contenu
 

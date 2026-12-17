@@ -126,6 +126,7 @@ FORMATS = {  # mesure : (format, dossier d'affichage)
     "Corrélation mensuelle gaz": (RATIO, "3. Pétrole et gaz"),
     "Gaz € (moyenne)": (COURS, "3. Pétrole et gaz"),
     "Brent € (moyenne)": (COURS, "3. Pétrole et gaz"),
+    "État des données": (None, "0. Base"),
 }
 
 
@@ -351,7 +352,11 @@ class Page:
         self.nom = identifiant("page", cle)
         self.visuels, self.interactions = [], []
         self.binding = self.filtres = None
-        self.texte("titre", 16, 8, 1248, 44, [(titre, True, "18pt"), ("  " + sous_titre, False, "11pt")])
+        self.texte("titre", 16, 8, 880, 44, [(titre, True, "18pt"), ("  " + sous_titre, False, "11pt")])
+        # état du chargement : message d'aide si le modèle est vide (voir mesures_dax.md, partie 9)
+        self.ajouter("etat", "card", 904, 10, 360, 40, {"Values": projections(mesure("État des données"))},
+                     objets={"labels": [{"properties": {"fontSize": litteral(10.0)}}],
+                             "categoryLabels": [{"properties": {"show": litteral(False)}}]})
         self.texte("source", 16, 690, 1248, 26, [(
             "Sources : Yahoo Finance (cours ajustés des dividendes), FRED (Brent : EIA ; change : Fed ; "
             "gaz : FMI). Données au 26/10/2026. Brent et gaz convertis en euros.", False, "8pt")])
